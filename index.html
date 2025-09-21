@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0G Allocation Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>0G Calculator</span>
+            </div>
+            <div class="nav-stats">
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <span id="totalMiners">Loading...</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-coins"></i>
+                    <span id="totalRewards">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="hero-section">
+            <div class="hero-icon">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-part">0G Reward</span>
+                <span class="title-part highlight">Calculator</span>
+            </h1>
+            <p class="hero-subtitle">Discover your allocation from the prize pool with advanced analytics</p>
+        </div>
+        
+        <div class="calculator-form">
+            <div class="input-group">
+                <label for="prizePool">
+                    <i class="fas fa-trophy"></i>
+                    Total Prize Pool (OG)
+                </label>
+                <div class="input-wrapper">
+                    <input type="number" id="prizePool" value="2500000" step="1000" min="0">
+                    <div class="input-decoration"></div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="addressInput">
+                    <i class="fas fa-wallet"></i>
+                    Miner Address
+                </label>
+                <div class="input-wrapper">
+                    <input type="text" id="addressInput" placeholder="0x...">
+                    <div class="input-decoration"></div>
+                </div>
+            </div>
+            
+            <button id="calculateBtn" class="calculate-btn">
+                <span class="btn-text">Calculate My Allocation</span>
+                <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+                <div class="btn-ripple"></div>
+            </button>
+            
+            <div id="results" class="results-container"></div>
+        </div>
+    </main>
+
+    <div class="table-container">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h2 class="section-title">Miner Analytics Dashboard</h2>
+            <p class="section-subtitle">Real-time data visualization and insights</p>
+        </div>
+        
+        <div class="controls-section">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search for an address...">
+                <div class="search-decoration"></div>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-list"></i>
+                    All Miners
+                </button>
+                <button class="filter-btn" data-filter="top">
+                    <i class="fas fa-crown"></i>
+                    Top 10
+                </button>
+                <button class="filter-btn" data-filter="recent">
+                    <i class="fas fa-clock"></i>
+                    Recent
+                </button>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-medal"></i> Rank</th>
+                        <th><i class="fas fa-user"></i> Miner Address</th>
+                        <th><i class="fas fa-trophy"></i> Win Count</th>
+                        <th><i class="fas fa-coins"></i> Miner Reward (OG)</th>
+                        <th><i class="fas fa-chart-pie"></i> Allocation (OG)</th>
+                    </tr>
+                </thead>
+                <tbody id="minerTableBody">
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="pagination-controls" class="pagination-wrapper">
+            <div class="pagination-info">
+                <span id="paginationInfo">Showing data...</span>
+            </div>
+            <div class="pagination-buttons"></div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+        </div>
+        <p class="loading-text">Processing data...</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="animations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
